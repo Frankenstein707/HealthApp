@@ -1,0 +1,69 @@
+/* --- Visible Checkboxes --- */
+.custom-checkbox {
+    width: 1.3rem;
+    height: 1.3rem;
+    cursor: pointer;
+    border: 2px solid #212529 !important; /* Thick dark border */
+}
+
+.custom-checkbox:checked {
+    background-color: #198754 !important; /* Green background when checked */
+    border-color: #198754 !important;
+}
+
+/* --- Answer Scroll Box --- */
+.answer-scroll-box {
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    background-color: #f8f9fa;
+    white-space: pre-wrap;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.95rem;
+}
+
+/* --- View Full Answer Button Hover --- */
+.view-btn:hover {
+    background-color: #000 !important;
+    transform: scale(1.02);
+    transition: 0.2s;
+}
+
+/* --- Modal Styling --- */
+.modal-header.bg-dark {
+    background-color: #212529 !important;
+}
+/* Make checkboxes larger and give them a strong dark border */
+.history-checkbox, #select-all {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+    border: 2px solid #212529 !important; /* Thick dark border */
+    background-color: #fff;
+}
+
+/* Color when checked (Green to match Download button) */
+.history-checkbox:checked, #select-all:checked {
+    background-color: #198754 !important;
+    border-color: #198754 !important;
+}
+
+/* Custom Answer Box in Table */
+.answer-scroll-box {
+    white-space: pre-wrap; 
+    max-height: 150px; 
+    overflow-y: auto; 
+    font-size: 0.95rem;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+}
+
+/* Hover effect for the 'View Full Answer' Pill */
+.view-btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}

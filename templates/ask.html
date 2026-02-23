@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Ask Questions</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" class="mb-4">
+                    <label class="form-label fw-bold">Type your question:</label>
+                    <textarea name="question" class="form-control mb-2" rows="3" placeholder="e.g., What are the symptoms mentioned in the report?"></textarea>
+                    <button type="submit" class="btn btn-primary w-100">Ask Now</button>
+                </form>
+                
+                <hr>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <label class="form-label fw-bold">Or Upload Questions (Excel/PDF):</label>
+                    <input type="file" name="file" class="form-control mb-2" accept=".pdf,.xlsx,.xls" multiple>
+                    <button type="submit" class="btn btn-success w-100">Process Bulk File</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h3>Generated Answers</h3>
+        {% if results %}
+            {% for res in results %}
+            <div class="card mb-3 border-left-primary shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h6 class="text-primary fw-bold">Q: {{ res.question.question_text }}</h6>
+                        
+                        <div class="btn-group">
+                            <form action="{{ url_for('mark_correct', ans_id=res.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-sm {{ 'btn-success' if res.is_correct else 'btn-outline-success' }}" title="Mark Correct">Mark as Correct
+                                    <i class="bi {{ 'bi-bookmark-check-fill' if res.is_correct else 'bi-bookmark-check' }}"></i>
+                                </button>
+                            </form>
+
+                            <button class="btn btn-sm btn-outline-primary" onclick="openEdit('{{ res.id }}', `{{ res.answer_text }}`)" title="Edit">Edit
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+
+                            <form action="{{ url_for('delete_history', question_id=res.question.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this answer?')" title="Delete">Delete
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <strong>A:</strong> {{ res.answer_text }}
+                    </div>
+
+                    <div class="mt-2">
+                        {% if res.is_edited %}
+                            <span class="badge bg-warning text-dark me-1" style="font-size: 0.75em;">
+                                <i class="bi bi-pencil"></i> EDITED
+                            </span>
+                        {% endif %}
+
+                        {% if res.is_correct %}
+                            <span class="badge bg-success" style="font-size: 0.75em;">
+                                <i class="bi bi-check-circle"></i> MARKED AS CORRECT
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded mt-3">
+                        <small class="text-muted">Sources: {{ res.sources }}</small>
+                        <span class="badge {% if res.confidence_score > 70 %}bg-success{% elif res.confidence_score > 40 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                            Score: {{ res.confidence_score }}%
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-light border text-center py-5">
+                <i class="bi bi-chat-dots display-4 text-muted"></i>
+                <p class="mt-3">Answers will appear here after you ask a question or upload a file.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function openEdit(id, oldText) {
+        let newText = prompt("Edit your answer:", oldText);
+        if (newText !== null && newText.trim() !== "" && newText !== oldText) {
+            let form = document.createElement("form");
+            form.method = "POST";
+            form.action = "/edit_answer/" + id;
+            
+            let input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "new_answer_text";
+            input.value = newText;
+            
+            form.appendChild(input);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+</script>
+{% endblock %}

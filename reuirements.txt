@@ -1,0 +1,10 @@
+flask
+flask-login
+flask-sqlalchemy
+pyodbc
+chromadb
+sentence-transformers
+ollama
+pandas
+pypdf
+openpyxl
